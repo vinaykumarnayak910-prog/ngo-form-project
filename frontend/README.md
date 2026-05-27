@@ -1,16 +1,180 @@
-# React + Vite
+# NGO Contact Form System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full stack NGO Contact and Registration Form System built using React, Node.js, Express.js, and PostgreSQL.
 
-Currently, two official plugins are available:
+This project allows users to submit contact or registration details through a responsive frontend interface. Submitted data is stored securely in a PostgreSQL database using a REST API backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Responsive Contact Form UI
+- Name, Email, and Message Submission
+- Email Validation
+- PostgreSQL Database Integration
+- REST API Backend
+- Real-time Form Submission
+- Backend Error Handling
+- Clean and Modern User Interface
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+### Frontend
+- React
+- Vite
+- Axios
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- PostgreSQL
+- pgAdmin
+
+---
+
+## Project Structure
+
+```bash
+ngo-form-project
+│
+├── frontend
+│   ├── src
+│   │   ├── components
+│   │   ├── services
+│   │   ├── styles
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   └── package.json
+│
+├── backend
+│   ├── server.js
+│   ├── db.js
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## Screenshots
+
+### Main Form UI
+![Form UI](./screenshots/home.png)
+
+### PostgreSQL Database
+![Database](./screenshots/database.png)
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/vinaykumarnayak910-prog/ngo-form-project.git
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on:
+```bash
+http://localhost:5173
+```
+
+---
+
+## Backend Setup
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+Backend runs on:
+```bash
+http://localhost:5000
+```
+
+---
+
+## PostgreSQL Setup
+
+Create a database named:
+
+```sql
+ngo_db
+```
+
+Create table:
+
+```sql
+CREATE TABLE contacts (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file inside backend folder:
+
+```env
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=ngo_db
+DB_PASSWORD=your_password
+DB_PORT=5433
+```
+
+---
+
+## API Endpoints
+
+### Get All Contacts
+
+```http
+GET /api/contacts
+```
+
+### Add Contact
+
+```http
+POST /api/contacts
+```
+
+---
+
+## Future Improvements
+
+- Admin Dashboard
+- Authentication System
+- Email Notifications
+- Dark Mode
+- Contact Search and Filters
+- Deployment Support
+
+---
+
+## Author
+
+Vinaya Kumar 
